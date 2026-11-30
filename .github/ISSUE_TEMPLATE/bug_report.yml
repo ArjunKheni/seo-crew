@@ -1,0 +1,11 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: "What you ran, what you expected, what you saw." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Output of npm run doctor", description: "Remove your addresses. Never paste keys.", render: text }
+  - type: input
+    attributes: { label: Operating system and Node version }

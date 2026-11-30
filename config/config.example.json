@@ -1,0 +1,107 @@
+{
+ "mode": "live",
+ "dataDir": "data/live",
+ "site": {
+  "id": "my-site",
+  "name": "My Product",
+  "description": "One or two sentences saying what your product is and who it is for.",
+  "url": "",
+  "priorityPaths": [
+   "/"
+  ],
+  "mirrorUrls": [],
+  "brandTerms": [
+   "my product"
+  ],
+  "ctaUrls": [],
+  "contentPrefix": "/blog/",
+  "category": "Guides"
+ },
+ "fixtures": {
+  "dir": "fixtures"
+ },
+ "productEvidenceFile": "",
+ "analytics": {
+  "searchConsole": {
+   "property": "",
+   "credentialsFile": ""
+  },
+  "ga4": {
+   "propertyId": "",
+   "credentialsFile": "",
+   "ctaClickEvent": ""
+  },
+  "staleAfterDays": 5,
+  "dropAlertPercent": 30
+ },
+ "liveModel": {
+  "enabled": false,
+  "model": "",
+  "spendBudgetUsd": 0,
+  "perJobMaxUsd": 0,
+  "maxJobsPerDay": 0,
+  "maxTurns": 4
+ },
+ "worker": {
+  "concurrency": 1,
+  "leaseMs": 120000,
+  "heartbeatMs": 20000,
+  "jobTimeoutMs": 900000,
+  "maxAttempts": 3,
+  "backoffBaseMs": 60000,
+  "maxRevisions": 3,
+  "pollMs": 5000
+ },
+ "schedule": {
+  "dailyHourUtc": 6,
+  "availabilityFailuresBeforeAlert": 3,
+  "crawlMaxPages": 100,
+  "crawlDelayMs": 1000
+ },
+ "approvers": [],
+ "approvalTtlHours": 24,
+ "release": {
+  "target": "disabled",
+  "website": {
+   "sourceDir": "starter-site",
+   "repoDir": "/absolute/path/to/clone-of-your-publishing-repository",
+   "contentDir": "content/posts",
+   "outputDir": "dist",
+   "buildCommand": [
+    "node",
+    "build.mjs"
+   ],
+   "images": "typographic",
+   "imageSearchContext": "",
+   "push": false,
+   "liveWaitSeconds": 600
+  }
+ },
+ "alerts": {
+  "webhookUrlEnv": ""
+ },
+ "health": {
+  "host": "127.0.0.1",
+  "port": 8787
+ },
+ "autopilot": {
+  "enabled": false,
+  "perDay": 1,
+  "minWords": 600,
+  "maxBlocksPerDay": 3,
+  "topicsFile": "config/topics.txt",
+  "approverId": "autopilot",
+  "keyFile": "/absolute/path/outside/this/project/autopilot.pem"
+ },
+ "dashboard": {
+  "approverId": "",
+  "keyFile": "",
+  "port": 8788,
+  "github": {
+   "enabled": false,
+   "repo": "",
+   "owners": [],
+   "intervalSeconds": 300
+  }
+ }
+}

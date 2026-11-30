@@ -1,0 +1,88 @@
+{
+ "mode": "fixture",
+ "dataDir": "data/fixture",
+ "site": {
+  "id": "sproutlog",
+  "name": "Sproutlog",
+  "description": "Sproutlog is a fictional plant care journal app used to demonstrate this project.",
+  "url": "https://sproutlog.example",
+  "priorityPaths": [
+   "/",
+   "/blog/how-often-to-water-houseplants/",
+   "/blog/light-for-indoor-plants/"
+  ],
+  "mirrorUrls": [],
+  "brandTerms": [
+   "sproutlog"
+  ],
+  "ctaUrls": [
+   "https://sproutlog.example/signup/"
+  ],
+  "contentPrefix": "/blog/",
+  "category": "Plant guides"
+ },
+ "fixtures": {
+  "dir": "fixtures"
+ },
+ "productEvidenceFile": "fixtures/product/evidence.json",
+ "analytics": {
+  "searchConsole": {
+   "property": "",
+   "credentialsFile": ""
+  },
+  "ga4": {
+   "propertyId": "",
+   "credentialsFile": "",
+   "ctaClickEvent": ""
+  },
+  "staleAfterDays": 5,
+  "dropAlertPercent": 30
+ },
+ "liveModel": {
+  "enabled": false,
+  "model": "",
+  "spendBudgetUsd": 0,
+  "perJobMaxUsd": 0,
+  "maxJobsPerDay": 0,
+  "maxTurns": 4
+ },
+ "worker": {
+  "concurrency": 1,
+  "leaseMs": 60000,
+  "heartbeatMs": 10000,
+  "jobTimeoutMs": 120000,
+  "maxAttempts": 3,
+  "backoffBaseMs": 1000,
+  "maxRevisions": 3,
+  "pollMs": 2000
+ },
+ "schedule": {
+  "dailyHourUtc": 6,
+  "availabilityFailuresBeforeAlert": 3,
+  "crawlMaxPages": 100,
+  "crawlDelayMs": 0
+ },
+ "approvers": [],
+ "approvalTtlHours": 24,
+ "release": {
+  "target": "simulator"
+ },
+ "alerts": {
+  "webhookUrlEnv": ""
+ },
+ "health": {
+  "host": "127.0.0.1",
+  "port": 8787
+ },
+ "dashboard": {
+  "approverId": "",
+  "keyFile": "",
+  "port": 8788,
+  "github": {
+   "enabled": false,
+   "repo": "",
+   "owners": [],
+   "intervalSeconds": 300
+  }
+ }
+}

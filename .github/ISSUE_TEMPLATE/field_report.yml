@@ -1,0 +1,12 @@
+name: Field report
+description: You tried a path marked as never exercised
+labels: [field report]
+body:
+  - type: dropdown
+    attributes:
+      label: Which path
+      options: [Live model calls, Real publish and push, Search Console or GA4, Pexels photos, GitHub dashboard, Background service, Windows, Another site generator]
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Result, description: "What worked and what broke. No keys or private data." }
+    validations: { required: true }

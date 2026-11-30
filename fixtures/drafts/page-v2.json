@@ -1,0 +1,96 @@
+{
+ "path": "/blog/how-plant-care-reminders-work/",
+ "title": "How Plant Care Reminders Work: A Practical Walkthrough",
+ "metaDescription": "See how plant care reminders turn a few details about each pot into timely prompts, with a worked example for a trailing pothos.",
+ "h1": "How plant care reminders work",
+ "robots": "index, follow",
+ "canonical": "{{SITE}}/blog/how-plant-care-reminders-work/",
+ "blocks": [
+  {
+   "kind": "answer",
+   "text": "A plant care reminder tells you which pot to check and when. It works from the details you record about each plant, the room it lives in and the time of year. You still look at the soil before you water, because a reminder is a prompt rather than an instruction.",
+   "claimIds": []
+  },
+  {
+   "kind": "section",
+   "heading": "Step 1: add your plants",
+   "text": "In Sproutlog you can add several plants in a row, or import up to 30 photos from your gallery. Species, light, pot size, soil and watering interval are filled in for you to confirm.",
+   "claimIds": [
+    "c-photos",
+    "c-species"
+   ]
+  },
+  {
+   "kind": "section",
+   "heading": "Step 2: let the season in",
+   "text": "Sproutlog watering reminders adjust to the season and the room you choose. A pot that dries in three days beside a summer window may hold moisture for more than a week in a dim winter corner.",
+   "claimIds": [
+    "c-reminders"
+   ]
+  },
+  {
+   "kind": "example",
+   "heading": "Worked example: a trailing pothos",
+   "text": "Start with one plant, for instance a pothos on a bookshelf. Note how large the pot is and where daylight comes from. When the prompt arrives, push a finger two knuckles into the soil: water thoroughly if it feels dry, and wait a few days if it still feels cool and damp. Write down what you did, so the next decision starts from evidence.",
+   "claimIds": [],
+   "originalEvidenceIds": [
+    "asset-journal-diagram"
+   ]
+  },
+  {
+   "kind": "section",
+   "heading": "Step 3: check the light",
+   "text": "Sproutlog has light notes that help: bright, indirect and low-light spots.",
+   "claimIds": [
+    "c-light"
+   ]
+  },
+  {
+   "kind": "faq",
+   "heading": "Is there a free plan?",
+   "text": "Yes. Sproutlog has a free plan: 10 plants, 3 reminders a day and 20 journal photos a month.",
+   "claimIds": [
+    "c-free"
+   ]
+  },
+  {
+   "kind": "faq",
+   "heading": "What if the soil is still wet?",
+   "text": "Skip the watering and look again later. The calendar should follow the plant, rather than the other way round.",
+   "claimIds": []
+  }
+ ],
+ "links": [
+  {
+   "href": "/",
+   "anchor": "Sproutlog home page"
+  },
+  {
+   "href": "/blog/how-often-to-water-houseplants/",
+   "anchor": "how often to water houseplants"
+  },
+  {
+   "href": "/blog/light-for-indoor-plants/",
+   "anchor": "choosing light for indoor plants"
+  }
+ ],
+ "cta": {
+  "label": "Sign up for Sproutlog",
+  "href": "{{CTA_URL}}",
+  "trackingId": "signup-reminder-guide"
+ },
+ "assets": [
+  {
+   "path": "/img/fixture-journal-diagram.svg",
+   "alt": "Diagram of plant details becoming a schedule and then a reminder",
+   "permissionEvidenceId": "asset-journal-diagram"
+  }
+ ],
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "How plant care reminders work"
+  }
+ ]
+}

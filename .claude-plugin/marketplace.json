@@ -1,0 +1,8 @@
+{
+  "name": "seo-crew",
+  "description": "SEO skills and agents for Claude Code, from the SEO Crew project.",
+  "owner": { "name": "SEO Crew contributors" },
+  "plugins": [
+    { "name": "seo-crew", "source": "./plugin", "description": "SEO skills and role agents: audit a live site, review a page against search spam policies, and run the SEO Crew pipeline." }
+  ]
+}

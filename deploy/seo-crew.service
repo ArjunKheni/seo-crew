@@ -1,0 +1,23 @@
+# systemd unit for an always-on Linux host. NOT TESTED: review the paths first.
+[Unit]
+Description=SEO Crew SEO agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=seocrew
+WorkingDirectory=/opt/seo-crew
+# Keys come from /opt/seo-crew/.env (mode 600, owned by this user).
+ExecStart=/opt/seo-crew/scripts/node.sh src/cli.ts service
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/seo-crew/data
+
+[Install]
+WantedBy=multi-user.target

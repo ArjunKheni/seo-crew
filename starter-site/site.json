@@ -1,0 +1,16 @@
+{
+  "name": "Sproutlog",
+  "tagline": "A fictional plant care journal. Replace this sample with your own site.",
+  "description": "Practical guides to keeping houseplants healthy, from a fictional product used to demonstrate SEO Crew.",
+  "defaultUrl": "https://sproutlog.example",
+  "postsPath": "/blog/",
+  "postsTitle": "Guides",
+  "cta": { "label": "Sign up", "href": "/signup/", "trackingId": "signup-site" },
+  "footer": [["Privacy", "/privacy/"]],
+  "fonts": { "headline": "", "body": "", "bodyBold": "" },
+  "themes": {
+    "cream": ["#F3F0E7", "#17251D", "#2F6B4F"],
+    "ink": ["#13211A", "#F2F5EC", "#8FD6A8"],
+    "clay": ["#8A4330", "#FDF6EF", "#F6C9B6"]
+  }
+}

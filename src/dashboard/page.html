@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Crew dashboard</title>
+<style nonce="__NONCE__">
+:root{--bg:#f6f5f1;--card:#fff;--line:#e3e0d8;--ink:#17201c;--muted:#68726c;--good:#127a4f;--good-bg:#e3f4ec;--info:#2456b5;--info-bg:#e6eefc;--bad:#b3362b;--bad-bg:#fbe9e7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1412;--card:#171e1b;--line:#27312c;--ink:#e9efeb;--muted:#93a29a;--good:#3fd195;--good-bg:#123326;--info:#8ab0ff;--info-bg:#17264a;--bad:#ff8b7e;--bad-bg:#3d1a17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:24px;margin:0}h2{font-size:15px;margin:28px 0 10px}h3{font-size:14px;margin:0}p{margin:0}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.status.busy{border-color:var(--good)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.dot.on{background:var(--good);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--good)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.flow{display:flex;list-style:none;padding:0;margin:18px 0 0;overflow-x:auto}
+.flow li{flex:1;min-width:96px;position:relative;text-align:center;font-size:12px;color:var(--muted)}
+.flow li+li::before{content:"";position:absolute;top:17px;left:calc(-50% + 22px);width:calc(100% - 44px);height:2px;background:var(--line)}
+.flow li.running+li::before,.flow li.running::before{background:repeating-linear-gradient(90deg,var(--good) 0 8px,transparent 8px 16px);animation:march .6s linear infinite}
+@keyframes march{to{background-position:16px 0}}
+.node{display:grid;place-items:center;margin:0 auto 6px;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:16px}
+.running .node{border-color:var(--good);background:var(--good-bg);animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12)}}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.agent{display:flex;flex-direction:column;gap:8px;transition:border-color .3s,transform .3s}
+.agent.running{border-color:var(--good);box-shadow:0 0 0 1px var(--good);transform:translateY(-2px)}
+.agent.attention{border-color:var(--bad)}
+.agent header{display:flex;justify-content:space-between;align-items:center}
+.orb{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);font-size:20px}
+.running .orb{background:var(--good-bg)}
+.running .orb::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--good);border-right-color:var(--good);animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.badge.running,.badge.PASS{background:var(--good-bg);color:var(--good)}
+.badge.queued,.badge.info{background:var(--info-bg);color:var(--info)}
+.badge.attention,.badge.critical,.badge.warning{background:var(--bad-bg);color:var(--bad)}
+.job{min-height:44px;font-size:13px}
+.bar{display:block;height:3px;margin-top:6px;border-radius:3px;background:linear-gradient(90deg,var(--good-bg) 25%,var(--good) 50%,var(--good-bg) 75%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.agent footer{margin-top:auto;font-size:12px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+ul.feed{list-style:none;margin:0;padding:0}
+ul.feed li{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+ul.feed li:last-child{border:0}
+.draft+.draft{margin-top:12px}
+.draft-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.draft img{display:block;width:100%;max-width:480px;border-radius:10px;margin-top:12px}
+details{margin-top:10px}summary{cursor:pointer}
+pre{white-space:pre-wrap;font:inherit;max-height:320px;overflow:auto;background:var(--bg);border-radius:10px;padding:12px}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 14px;cursor:pointer}
+button.primary{background:var(--good);border-color:var(--good);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#07130d}}
+button:disabled{opacity:.45;cursor:not-allowed}
+button+button{margin-left:6px}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.stat b{font-size:26px;display:block}
+#note{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--info-bg);color:var(--info)}
+#note.bad{background:var(--bad-bg);color:var(--bad)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1 id="title">SEO Crew</h1><p class="muted" id="sub">Connecting…</p></div></div>
+  <div class="card status" id="status" role="status"><span class="dot" id="dot"></span><strong id="now">Connecting…</strong><span class="muted" id="meta"></span></div>
+  <p id="note" hidden></p>
+  <ol class="flow" id="flow" aria-label="How a page moves through the team"></ol>
+  <h2>The team</h2><div class="grid" id="agents"></div>
+  <h2>Waiting for your decision</h2><div id="drafts"></div>
+  <h2>Search rankings</h2><div class="card"><p class="muted" id="search"></p><div class="table" id="posts"></div></div>
+  <div class="two"><div><h2>Activity</h2><div class="card"><ul class="feed" id="events"></ul></div></div><div><h2>Open incidents</h2><div class="card"><ul class="feed" id="incidents"></ul></div></div></div>
+  <h2>Skill catalog</h2><div class="stats" id="skills"></div>
+</main>
+<script nonce="__NONCE__">
+"use strict";
+const TOKEN = location.hash.slice(1) || sessionStorage.getItem("seo-crew-token") || "";
+if (location.hash) { sessionStorage.setItem("seo-crew-token", TOKEN); history.replaceState(null, "", location.pathname); }
+const TEAM = [["director","🧭","Picks what the team works on"],["research","🔎","Writes the brief and checks evidence"],["content","✍️","Drafts the page"],["designer","🎨","Makes banners and social images"],["technical","🛠️","Checks pages, sitemap and uptime"],["qa","🛡️","Passes, revises or blocks a draft"],["release_runner","🚀","Publishes only what you approved"],["analytics","📈","Imports and reads search data"],["distribution","📣","Drafts outreach, sends nothing"]];
+const FLOW = ["director","research","content","designer","technical","qa","release_runner"];
+const LABEL = {running:"Running",queued:"Queued",attention:"Needs attention",idle:"Idle",offline:"Offline"};
+const SKILL = {automated:["Automated","done by code"],model_assisted:["Needs a live model","not exercised live yet"],manual_evidence:["Manual evidence","needs a person"],future_connector:["Future connector","not built"]};
+const $ = (id) => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids.filter((k) => k !== null && k !== false)); return e; };
+const words = (s) => String(s).replace(/_/g, " ");
+const ago = (iso, now) => { if (!iso) return "never"; const s = Math.max(0, Math.round((now - Date.parse(iso)) / 1000)); return s < 60 ? s + "s ago" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago"; };
+const busy = new Set();
+let data = null, online = false, draftKey = "";
+
+function note(text, bad) { $("note").hidden = !text; $("note").textContent = text || ""; $("note").className = bad ? "bad" : ""; }
+async function api(path, options) {
+  const res = await fetch(path, { ...options, headers: { "x-seo-crew-token": TOKEN, "content-type": "application/json" } });
+  const out = await res.json();
+  if (!res.ok) throw new Error(out.message || out.error || "HTTP " + res.status);
+  return out;
+}
+async function decide(action, d) {
+  let reason;
+  if (action === "reject") { reason = prompt("Why are you sending it back?"); if (reason === null) return; }
+  busy.add(d.jobId); draw();
+  try { note((await api("/api/command", { method: "POST", body: JSON.stringify({ action, jobId: d.jobId, revision: d.revision, ...(reason ? { reason } : {}) }) })).message); }
+  catch (e) { note("Not done: " + e.message, true); }
+  busy.delete(d.jobId); draftKey = ""; await load();
+}
+function draw() {
+  if (!data) return;
+  const now = Date.parse(data.generatedAt);
+  const by = Object.fromEntries(data.agents.map((a) => [a.role, a]));
+  const state = (a) => (online ? a.state : "offline");
+  const running = data.agents.filter((a) => state(a) === "running");
+  $("title").textContent = data.site.name + " · SEO team";
+  $("sub").textContent = data.site.url + (data.mode === "fixture" ? " · sample data, scripted agents" : " · live");
+  $("dot").className = "dot" + (online ? " on" : "");
+  $("status").className = "card status" + (running.length ? " busy" : "");
+  $("now").textContent = !online ? "Not receiving status" : data.paused ? "Paused" : running.length ? running.map((a) => a.title).join(", ") + " is running" : "Connected. No agent is running";
+  $("meta").textContent = "Model spend $" + data.modelSpendUsd.toFixed(2) + " · " + (data.publishing ? "publishing on" : "view only");
+  $("flow").replaceChildren(...FLOW.map((role) => el("li", { className: state(by[role]) }, el("span", { className: "node", textContent: TEAM.find((t) => t[0] === role)[1] }), by[role].title)));
+  $("agents").replaceChildren(...TEAM.map(([role, icon, does]) => {
+    const a = by[role], s = state(a);
+    return el("article", { className: "card agent " + s },
+      el("header", null, el("span", { className: "orb", textContent: icon }), el("span", { className: "badge " + s, textContent: LABEL[s] })),
+      el("h3", { textContent: a.title }), el("p", { className: "muted", textContent: does }),
+      el("div", { className: "job" }, ...(s === "running" && a.job ? [el("b", { textContent: words(a.job.type) }), el("div", { className: "muted", textContent: a.job.target }), el("span", { className: "bar" })] : [el("span", { className: "muted", textContent: "Last active " + ago(a.lastActivityAt, now) })])),
+      el("footer", { className: "muted", textContent: a.completed + " done · " + a.queued + " queued" + (a.attention ? " · " + a.attention + " need attention" : "") }));
+  }));
+  // Redrawn only when the drafts change, so an open preview stays open.
+  const key = JSON.stringify([data.drafts.map((d) => d.revision), online, data.publishing, [...busy]]);
+  if (key !== draftKey) {
+    draftKey = key;
+    $("drafts").replaceChildren(...(data.drafts.length ? data.drafts.map((d) => {
+      const off = !online || !data.publishing || busy.has(d.jobId);
+      const publish = el("button", { className: "primary", textContent: "Publish", disabled: off || !!d.imageNote });
+      const reject = el("button", { textContent: "Send back", disabled: off });
+      publish.onclick = () => decide("publish", d); reject.onclick = () => decide("reject", d);
+      return el("article", { className: "card draft" },
+        el("div", { className: "draft-head" }, el("div", null, el("h3", { textContent: d.title }), el("p", { className: "muted", textContent: d.path + " · " + d.words + " words · passed QA" })), el("div", null, reject, publish)),
+        d.image && el("img", { src: "data:image/webp;base64," + d.image, alt: "Banner for " + d.title }),
+        d.imageNote && el("p", { className: "muted", textContent: d.imageNote }),
+        el("details", null, el("summary", { textContent: "Read the draft" }), el("p", { className: "muted", textContent: d.description }), el("pre", { textContent: d.preview })));
+    }) : [el("div", { className: "card muted", textContent: "No drafts waiting. A draft appears here after it passes quality review." })]));
+  }
+  $("search").textContent = data.search ? "Search Console, " + data.search.from + " to " + data.search.to + (data.search.synthetic ? " · SAMPLE NUMBERS, NOT REAL" : "") + ". Position is the average place in results; lower is better." : "No search data yet.";
+  const cell = (v) => el("td", { textContent: v === null || v === "" ? "—" : String(v) });
+  $("posts").replaceChildren(...(data.posts.length ? [el("table", null, el("thead", null, el("tr", null, ...["Page","Position","Impressions","Clicks","Top search"].map((h) => el("th", { textContent: h })))), el("tbody", null, ...data.posts.map((p) => el("tr", null, cell((p.title || p.path) + (p.dryRun ? " (test run)" : "")), cell(p.position), cell(p.impressions), cell(p.clicks), cell(p.topQuery)))))] : []));
+  const empty = (t) => el("li", { className: "muted", textContent: t });
+  $("events").replaceChildren(...(data.events.length ? data.events.slice(0, 12).map((e) => el("li", null, el("span", null, el("b", { textContent: (by[e.role] ? by[e.role].title : e.role) + " · " }), words(e.type) + " → " + words(e.to)), el("span", { className: "muted", textContent: ago(e.at, now) }))) : [empty("Nothing yet.")]));
+  $("incidents").replaceChildren(...(data.incidents.length ? data.incidents.map((i) => el("li", null, el("span", null, el("span", { className: "badge " + i.severity, textContent: i.severity }), " " + i.detail), el("span", { className: "muted", textContent: ago(i.openedAt, now) }))) : [empty("None.")]));
+  $("skills").replaceChildren(...data.skills.map((s) => el("div", { className: "card stat" }, el("span", { className: "muted", textContent: SKILL[s.status][0] }), el("b", { textContent: s.count }), el("span", { className: "muted", textContent: SKILL[s.status][1] }))));
+}
+async function load() {
+  try { data = await api("/api/status"); online = true; }
+  catch (e) { online = false; note("Cannot read status: " + e.message, true); if (!data) { $("now").textContent = "Not connected"; $("sub").textContent = ""; } }
+  draw();
+}
+load(); setInterval(() => { if (!document.hidden) load(); }, 1000);
+</script>
+</body>
+</html>

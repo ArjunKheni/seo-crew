@@ -1,0 +1,8 @@
+# One topic per line, used by autopilot in order. Replace these with your own.
+# These are samples for the fictional product.
+How to tell whether a houseplant needs water
+Choosing pots with drainage
+Caring for plants while you are away
+Repotting a root-bound plant
+Why leaves turn yellow
+Low-light plants for offices

@@ -1,0 +1,71 @@
+{
+ "note": "FICTIONAL sample product. Sproutlog does not exist. Replace this file and its sources with your own before any real use.",
+ "sources": [
+  {
+   "id": "src-product-page",
+   "title": "Sample product page text",
+   "origin": "written for this fixture",
+   "retrievedAt": "2026-11-30",
+   "file": "sources/product-page.txt"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c-journal",
+   "statement": "Sproutlog is a plant care journal that tells you which plants need attention today.",
+   "sourceId": "src-product-page",
+   "excerpt": "Sproutlog is a plant care journal that tells you which plants need attention today."
+  },
+  {
+   "id": "c-photos",
+   "statement": "Add several plants in a row, or import up to 30 photos from your gallery",
+   "sourceId": "src-product-page",
+   "excerpt": "Add several plants in a row, or import up to 30 photos from your gallery"
+  },
+  {
+   "id": "c-species",
+   "statement": "Species, light, pot size, soil and watering interval are filled in for you to confirm",
+   "sourceId": "src-product-page",
+   "excerpt": "Species, light, pot size, soil and watering interval are filled in for you to confirm"
+  },
+  {
+   "id": "c-reminders",
+   "statement": "Watering reminders adjust to the season and the room you choose",
+   "sourceId": "src-product-page",
+   "excerpt": "Watering reminders adjust to the season and the room you choose"
+  },
+  {
+   "id": "c-light",
+   "statement": "Light notes that help: bright, indirect and low-light spots",
+   "sourceId": "src-product-page",
+   "excerpt": "Light notes that help: bright, indirect and low-light spots"
+  },
+  {
+   "id": "c-timeline",
+   "statement": "\"Growth timeline\": pick one plant and see every photo and note in order",
+   "sourceId": "src-product-page",
+   "excerpt": "\"Growth timeline\": pick one plant and see every photo and note in order"
+  },
+  {
+   "id": "c-private",
+   "statement": "Your plant journal and photos are stored privately and never sold or used for ads",
+   "sourceId": "src-product-page",
+   "excerpt": "Your plant journal and photos are stored privately and never sold or used for ads"
+  },
+  {
+   "id": "c-free",
+   "statement": "Start on the free plan: 10 plants, 3 reminders a day and 20 journal photos a month.",
+   "sourceId": "src-product-page",
+   "excerpt": "Start on the free plan: 10 plants, 3 reminders a day and 20 journal photos a month."
+  }
+ ],
+ "assets": [
+  {
+   "id": "asset-journal-diagram",
+   "path": "/img/fixture-journal-diagram.svg",
+   "description": "Synthetic placeholder, not a product screenshot",
+   "permission": "Fixture placeholder; no third-party content"
+  }
+ ],
+ "consents": []
+}

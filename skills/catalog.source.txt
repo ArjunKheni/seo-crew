@@ -1,0 +1,203 @@
+# One capability per line, in ID order (001-200):
+# name | owner [+collaborators] | inputs ; ... | output | verification | status
+# status: A automated in code, M model assisted, E needs manual evidence, F needs a future connector
+Segment audiences|research|product facts; audience evidence|audience segment notes|each segment cites a source|M
+Interview users|research|recruited participants; interview guide|interview notes with consent|notes and consent record exist|E
+Map customer journeys|research|segments; support and store evidence|journey map|each stage cites evidence or is marked assumption|M
+Identify jobs to be done|research|product facts; reader questions|job statements|statements trace to claims or questions|M
+Mine reviews and support themes|research|exported reviews; support messages|theme list with counts|themes link to real exported items|E
+Translate features into search problems|research|verified claims|problem-to-feature table|every feature is a verified claim|M
+Select markets and devices|research|store availability; analytics by country and device|market and device selection|selection cites imported data or owner decision|E
+Estimate topic value|research|search evidence; business goals|value estimate with uncertainty|range and basis are stated|M
+Establish baselines|research+analytics|analytics datasets|baseline table|only fresh complete data is used, else unknown|A
+Prioritize impact, effort, evidence, and risk|director+research|opportunities; incidents|ranked job list|each job has priority and acceptance checks|M
+Generate seeds|research|product facts; reader questions|seed term list|seeds relate to verified features|M
+Expand variants|research|seed terms|variant list|variants are marked unvalidated until sourced|M
+Find long-tail demand|research|Search Console queries|long-tail list|each term appears in an import with its range|M
+Separate branded and nonbranded terms|analytics+research|queries; brand terms|branded and nonbranded split|classification uses configured brand terms|A
+Estimate volume with uncertainty|research|permitted keyword source export|volume ranges|source, date and range recorded|F
+Analyze trends and seasonality|research+analytics|long-range exports|seasonality notes|at least one prior comparable period|E
+Mine high-impression queries|analytics+research|fresh Search Console data|opportunity list|computed from a fresh complete import|A
+Cluster by intent|research|query list|intent clusters|every query is in exactly one cluster|M
+Map keywords to URLs|research|clusters; site inventory|keyword-to-URL map|no cluster maps to two competing URLs|M
+Maintain a sourced keyword inventory|research|imports; briefs|keyword inventory|each row has source and retrieval date|E
+Classify intent|research|topic; search evidence|intent statement|labelled validated only with result evidence|M
+Inspect result formats|research|manual result-page observations|format notes|observation date and market recorded|E
+Resolve mixed intent|research|result observations|intent decision|decision cites observations|E
+Identify search competitors|research|manual result-page observations|competitor list|from permitted or manual sources only|E
+Compare competing pages|research|competitor page captures|comparison table|each cell cites a captured page|E
+Find original content opportunities|research|inventory; product assets|original-evidence ideas|each idea names the evidence it needs|M
+Assess ranking feasibility|research|competitor and baseline evidence|feasibility rating|rating states confidence and gaps|E
+Assess search features|research|result observations|search-feature notes|eligibility checked against official docs|E
+Compare markets and devices|research+analytics|segmented analytics|segment comparison|segments come from imports|E
+Write competitive briefs|research|competitor evidence|competitive brief|claims cite captures|E
+Design site architecture|research+technical|inventory; topics|architecture proposal|every URL has one parent topic|E
+Choose stable URL patterns|technical+research|existing URLs|URL pattern decision|new paths are lowercase, stable and in scope|M
+Design topic hubs|research|clusters; inventory|hub plan|each hub lists supporting pages|E
+Audit navigation depth|technical|crawl results|click-depth report|depth computed from crawled links|F
+Find orphan pages|technical|sitemap; crawl results|orphan list|URLs in sitemap with no crawled inlink|A
+Find overlapping intent|research|brief; site inventory|overlap risks|title overlap is checked in code and risks are listed|A
+Decide merge or reposition actions|research|overlap report; analytics|merge or reposition decision|decision recorded in the URL map|M
+Plan contextual links|research+content|inventory; brief|link plan|targets exist in the inventory|M
+Design breadcrumbs|technical|architecture|breadcrumb spec|matches visible navigation|E
+Verify priority-page links|technical|priority URLs; crawl|link check result|candidate internal links resolve in the inventory|A
+Configure Search Console properties|technical|owner access|verified property|owner confirms verification|E
+Run scoped crawls|technical|allowlisted site; page limit|crawl report|only allowlisted origin, rate limited|A
+Diagnose robots.txt|technical|robots.txt|robots findings|site-wide disallow and changes are flagged|A
+Inspect robots tags and headers|technical|priority pages|index directive findings|noindex in meta or header is flagged|A
+Validate sitemaps|technical|sitemap.xml|sitemap findings|status, URL scope and lastmod format checked|A
+Use URL Inspection|technical|Search Console access|inspection results|results stored with date|F
+Triage indexing exclusions|technical|index coverage export|exclusion triage|each reason has an action or acceptance|E
+Detect soft 404s and server errors|technical|crawl results|error list|non-200 and missing-page headings flagged|A
+Analyze crawl logs|technical|server access logs|crawl log summary|log source and range recorded|F
+Audit parameter and internal-search URLs|technical|URL list; logs|parameter policy|crawler excludes query URLs; policy reviewed by a person|E
+Select canonical URLs|technical|page and candidate URLs|canonical decision|candidate canonical equals site URL plus path|A
+Detect conflicting signals|technical|canonicals; redirects; mirrors|conflict findings|canonical mismatch and duplicate hosts flagged|A
+Map redirects|technical|old and new URL lists|redirect map|each old URL has one permanent target|E
+Handle retired pages|technical|retirement list|retirement plan|status code and replacement chosen per page|E
+Normalize URL variants|technical|host and path variants|normalization plan|variants checked for redirect or canonical|E
+Compare raw and rendered HTML|technical|raw HTML; browser render|difference report|rendered capture attached|F
+Diagnose JavaScript discoverability|technical|rendered captures|discoverability findings|links and content present without script|F
+Audit pagination|technical|paginated URLs|pagination findings|each page is reachable and self-canonical|E
+Plan migrations|technical|current URLs; target platform|migration plan|rollback and redirect map included|E
+Verify migrations|technical|migration plan; live crawl|migration verification|all mapped URLs checked live|E
+Read lab and field data|technical+analytics|CrUX or lab exports|performance snapshot|source and date recorded; never estimated|F
+Diagnose LCP|technical|performance data|LCP findings|measured element and value attached|F
+Diagnose INP|technical|field data|INP findings|field measurement attached|F
+Diagnose CLS|technical|performance data|CLS findings|measured shifts attached|F
+Audit server and cache performance|technical|response timings; headers|cache findings|timings recorded with date|E
+Optimize image delivery|technical|image list; sizes|image recommendations|sizes and formats measured|E
+Audit scripts and fonts|technical|page resources|resource findings|resource list attached|E
+Test mobile layouts|technical+qa|rendered pages|mobile test result|screenshots at phone width|E
+Check accessibility|technical+qa|candidate page|accessibility findings|alt text and link wording checked in code; rest manual|A
+Detect release regressions|technical|post-release checks|regression result|live checks run after every release|A
+Write content briefs|research|topic; evidence; inventory|brief|brief validates against its schema|M
+Set page objectives|research+content|brief inputs|page objective|objective names reader and action|M
+Select formats|research+content|intent notes|format choice|choice cites intent evidence|M
+Plan editorial calendars|content|briefs; capacity|calendar|owner approves dates|E
+Specify original evidence|research+content|brief; assets|original evidence spec|candidate must carry a backed original element|A
+Define reader questions|research|intent; support themes|reader questions|at least one question in the brief|M
+Set citation requirements|research+qa|claims|citation rules|every product sentence needs a verified claim|A
+Write outlines|content|brief|outline|covers reader questions|M
+Prioritize creation versus refresh|research+content|inventory; analytics|create or refresh decision|URL map records create, improve or keep|M
+Assign owners and review dates|director+content|calendar|owner and review date list|every page has both|E
+Write titles|content|brief|title|length limit and overlap checked in code|M
+Write meta descriptions|content|brief|meta description|length and claims checked in code|M
+Structure headings|content|outline|heading structure|exactly one h1|M
+Answer intent early|content|brief|answer block|first block is the answer|A
+Use relevant terminology|content|required terms|draft using terms|required terms present|A
+Write actionable examples|content|brief; assets|worked example|example cites known evidence|M
+Place contextual links|content|link plan|links in draft|internal links resolve|M
+Match CTAs to intent|content|brief; store URLs|CTA specification|CTA goes to a configured store URL with tracking id|M
+Write evidence-based FAQs|content|reader questions; claims|FAQ blocks|answers cite claims; markup matches visible text|M
+Verify rendered on-page elements|content+technical|candidate; rendered HTML|on-page check result|rendered title, h1, canonical and robots checked|A
+Fact-check claims|qa+content|candidate; product sources|claim verdicts|unsupported statements are flagged|A
+Verify citations|qa|claim ids; source files|citation verdicts|excerpt found verbatim in the source|A
+Attribute contributors|content|contributor list|attribution block|contributors confirm|E
+Document firsthand testing|content|test record|testing notes|record has date, device and tester|E
+Detect duplication|qa+technical|candidate; inventory|similarity result|phrase overlap threshold enforced|A
+Verify asset permissions|qa|assets; permission records|permission verdict|every asset matches a permission record|A
+Verify reviews and disclosures|qa|testimonials; consent records|review verdict|testimonials need consent records; review markup blocked|A
+Refresh stale details|content|page; current facts|refresh draft|facts re-verified against sources|E
+Diagnose content decay|analytics+content|two comparable periods|decay report|both periods fresh and complete|E
+Verify dates|qa+content|page dates; change history|date verdict|dates change only with substantive edits|E
+Choose relevant schema|technical|page type|schema choice|type matches page content|M
+Check Google eligibility|technical|official documentation|eligibility note|cites the official page and date checked|E
+Implement JSON-LD|technical+content|schema choice; page|JSON-LD|parses and has context and type|M
+Match visible content|technical+qa|JSON-LD; rendered text|match verdict|headline and FAQ text are visible|A
+Connect entities|technical|organization and app identifiers|entity graph|identifiers are real and consistent|E
+Verify breadcrumb markup|technical|breadcrumb markup|breadcrumb verdict|matches visible breadcrumbs|E
+Evaluate app and video markup|technical|app and video facts|markup recommendation|no ratings without a verified source|E
+Validate rich results|technical|live URL|rich results report|official validator output attached|F
+Monitor enhancements|technical+analytics|Search Console enhancement reports|enhancement status|report date recorded|F
+Diagnose search snippets|technical+analytics|queries; observed snippets|snippet notes|observations dated|E
+Produce original visuals|content|product captures; brand rules|original images|creator and permission recorded|E
+Organize media files|content|assets|file naming and folders|paths match permission records|E
+Write alt text|content|assets; context|alt text|present and not stuffed|M
+Provide captions and context|content|assets|captions|captions describe the image truthfully|M
+Verify image crawlability|technical|image URLs; robots|crawlability result|URLs fetch and are not disallowed|E
+Prepare video metadata|content|video files|video metadata|matches the video|E
+Add transcripts|content|video files|transcript|reviewed against audio|E
+Evaluate dedicated video pages|content+technical|video inventory|page decision|decision cites intent|E
+Check video discovery|technical|video pages|discovery result|Search Console video report attached|F
+Measure visual-search traffic|analytics|image search data|visual search report|filtered by search type|F
+Build feature pages|content+research|verified claims; brief|feature page draft|passes all candidate checks|M
+Write fair comparisons|content|competitor captures|comparison draft|every competitor fact dated and cited|E
+Design collections|content|assets; taxonomy|collection design|each entry has page-specific value|E
+Build useful templates|content|reader jobs|template|usable without the app|E
+Audit generated pages|qa|page batch|batch verdict|near-duplicates and thin pages blocked|A
+Research regional demand|research|regional exports|regional demand notes|region and source recorded|E
+Localize content|content|approved page; target locale|localized draft|reviewed by a fluent speaker|E
+Verify hreflang|technical|localized URLs|hreflang verdict|reciprocal and valid codes|E
+Support local SEO when eligible|research|business eligibility|eligibility decision|only with a real eligible location|E
+Validate unique page value|qa|candidate; inventory|distinct value verdict|original element and distinct wording required|A
+Audit backlinks and referrals|distribution|link and referral exports|backlink audit|export source and date recorded|F
+Find relevant prospects|distribution|topic; permitted sources|prospect list|each prospect cites a source|M
+Qualify prospects|distribution|prospect list|qualified list|relevance reason recorded|M
+Find unlinked mentions|distribution|mention search export|mention list|mention URL verified|F
+Find eligible replacement links|distribution|broken link research|replacement list|broken link confirmed|E
+Create citable assets|distribution+content|original data|asset brief|data has a documented method|E
+Draft personalized pitches|distribution|qualified prospect|pitch draft|marked draft_not_sent|M
+Plan partnerships|distribution|campaign goals|partnership plan|no link-for-payment terms|M
+Track earned coverage|distribution+analytics|coverage records|coverage log|live URL verified|E
+Review disclosures and sponsored links|distribution+qa|links; agreements|disclosure verdict|paid links carry rel sponsored|A
+Plan page promotion|distribution|approved page|promotion plan|plan names channels and approvals|M
+Repurpose social content|distribution|approved page|social drafts|claims match the approved page|M
+Adapt newsletters|distribution|approved page|newsletter draft|drafted only|M
+Identify suitable communities|distribution|topic|community list|rules page recorded|E
+Draft rule-compliant answers|distribution|community rules; question|answer draft|affiliation disclosed; not posted|M
+Develop creator landing pages|distribution+content|creator agreement|landing page draft|passes candidate checks|E
+Tag campaigns|distribution+analytics|channels|campaign tag scheme|tags consistent and documented|M
+Maintain promotion calendars|distribution|plans|calendar|owner approves dates|E
+Measure referral outcomes|analytics+distribution|referral data|referral report|only imported data|F
+Redistribute updated resources|distribution|refresh records|redistribution drafts|substantive change recorded|E
+Read Search Console metrics|analytics|Search Console adapter|metrics dataset|freshness and completeness recorded|A
+Segment queries and pages|analytics|datasets|segments|brand split from configuration|A
+Report GA4 landing pages|analytics|GA4 adapter|landing page sessions|organic filter and range recorded|A
+Verify conversion events|analytics+technical|CTA markup; event data|conversion check|markup checked after release; delivery needs GA4 evidence|A
+Separate call-to-action clicks and conversions|analytics|GA4 events; product reports|separate metrics|conversions stay unknown without attribution data|A
+Reconcile sources|analytics|two datasets|reconciliation notes|differences explained or flagged|M
+Build dashboards|analytics|summaries|dashboard|figures match the stored summary|F
+Compare seasonal baselines|analytics|prior year data|baseline comparison|comparable periods only|E
+Detect tracking gaps|analytics|datasets|gap list|missing days and metrics reported|A
+Rank evidence-backed actions|analytics|summary; opportunities|ranked actions|each action cites a measurement|M
+Find CTR opportunities|analytics|query data|CTR opportunity list|computed from fresh data|A
+Diagnose CTR changes|analytics|two periods; snippets|CTR diagnosis|confounders listed|M
+Form hypotheses|analytics|opportunities|hypotheses|each is falsifiable|M
+Define metrics and guardrails|analytics|hypothesis|metric plan|primary and guardrail metrics named|M
+Select comparison groups|analytics|page inventory|comparison groups|selection rule recorded|E
+Test title changes|analytics+content|approved variants|test record|release approved; periods recorded|E
+Evaluate CTA fit|analytics|CTA click data|CTA evaluation|sample size stated|E
+Find funnel friction|analytics|funnel data|friction list|steps measured, not assumed|E
+Interpret confounders|analytics|release and season history|confounder notes|dated events listed|M
+Record test decisions|analytics|test results|decision record|decision, date and owner stored|E
+Monitor availability|technical|priority URLs|availability observations|alert after repeated failures|A
+Detect index directive changes|technical|priority pages|change findings|compared with last observation|A
+Detect sitemap changes|technical|sitemap|change findings|URL set compared with last observation|A
+Detect traffic drops|analytics|fresh complete data|drop alert|suppressed on missing or partial data|A
+Isolate causes|analytics+technical|incident; observations|cause analysis|evidence per candidate cause|M
+Correlate deployments|analytics+technical|release history; incidents|correlation notes|timestamps compared|M
+Triage Search Console notifications|technical|notification exports|triage notes|each notice has an action|E
+Set escalation severity|director+technical|incidents|severity assignment|monitors assign fixed severities|A
+Verify rollback recovery|technical|rollback record; live checks|recovery verdict|live checks after rollback|E
+Write root-cause reports|technical|incident history|root cause report|cites observations and audit entries|M
+Verify brief criteria|qa|brief; candidate|criteria verdict|path, terms and early answer checked|A
+Trace evidence|qa|candidate; sources|evidence trace|each claim traced to source text|A
+Check search policy|qa|candidate; spam policies|policy verdict|testimonial, hidden, doorway and link rules enforced|A
+Verify indexability|qa|candidate|indexability verdict|self-canonical and indexable|A
+Test mobile, links, CTA, and accessibility|qa|candidate|usability verdict|links, CTA and alt text in code; visual mobile test manual|A
+Verify analytics|qa|candidate CTA|tracking verdict|tracking id present on the store CTA|A
+Check diff scope|qa|job targets; candidate|scope verdict|candidate path is within job targets|A
+Check distinct page value|qa|candidate; inventory|distinct value verdict|similarity and original element rules|A
+Issue release verdict|qa|all checks|QA record|bound to revision hash; deterministic failures stand|A
+Verify deployed revision|qa+release_runner|live page|deployed revision verdict|live revision hash equals approved hash|A
+Define roles|director|role policy|role definitions|permission table enforced in code|A
+Validate jobs|director|job specs|validated jobs|schema and role checks on every enqueue|A
+Scope permissions|release_runner+director|role policy|tool and action grants|ungranted access is refused and audited|A
+Isolate untrusted inputs|director+qa|external content|flagged data blocks|agents have no action tools; outputs are strict schemas|A
+Schedule jobs|release_runner+director|schedule configuration|scheduled jobs|one job per window|A
+Deduplicate work|release_runner+director|dedup keys; locks|unique jobs|repeated tick creates nothing|A
+Recover failures|release_runner+director|leases; release records|recovered jobs|expired leases requeued; releases reconciled|A
+Enforce spend limits|director|budget; spend ledger|spend decision|no live model job without remaining budget|A
+Keep audit history|director|state changes|audit log|append-only with redaction|A
+Run recovery drills|director|test suite|drill result|failure tests pass|A

@@ -1,0 +1,11 @@
+{
+ "/": "home.html",
+ "/signup/": "signup.html",
+ "/blog/": "blog.html",
+ "/blog/light-for-indoor-plants/": "light.html",
+ "/blog/how-often-to-water-houseplants/": "water.html",
+ "/privacy/": "privacy.html",
+ "/terms/": "terms.html",
+ "/robots.txt": "robots.txt",
+ "/sitemap.xml": "sitemap.xml"
+}

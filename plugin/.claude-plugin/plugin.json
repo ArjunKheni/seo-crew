@@ -1,0 +1,7 @@
+{
+  "name": "seo-crew",
+  "version": "0.1.0",
+  "description": "SEO skills and role agents: audit a live site, review a page against search spam policies, and run the SEO Crew pipeline.",
+  "author": { "name": "SEO Crew contributors" },
+  "license": "MIT"
+}

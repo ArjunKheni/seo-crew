@@ -1,0 +1,22 @@
+{
+ "summary": "Synthetic data shows nonbranded impressions for plant care queries with few clicks. Start with plant care reminders.",
+ "assignments": [
+  {
+   "type": "research_brief",
+   "objective": "Assess the plant care reminders opportunity, check overlap with existing URLs and write a brief",
+   "topic": "Plant care reminders",
+   "priority": 1,
+   "capabilityIds": [
+    "010",
+    "017",
+    "021",
+    "026",
+    "036"
+   ],
+   "acceptanceChecks": [
+    "overlap with existing pages is assessed",
+    "every product claim has a verified source"
+   ]
+  }
+ ]
+}

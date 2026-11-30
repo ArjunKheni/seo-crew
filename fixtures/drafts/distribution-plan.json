@@ -1,0 +1,12 @@
+{
+ "summary": "Drafts only. No prospects are listed because no permitted prospect source was imported.",
+ "prospects": [],
+ "drafts": [
+  {
+   "channel": "newsletter",
+   "subject": "How plant care reminders work",
+   "body": "A short walkthrough of recording plants, following the season and checking the soil. Draft for owner review.",
+   "status": "draft_not_sent"
+  }
+ ]
+}

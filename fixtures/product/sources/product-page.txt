@@ -1,0 +1,8 @@
+Sproutlog is a plant care journal that tells you which plants need attention today. Record each plant once, then get prompts that follow its room and the season.
+• Add several plants in a row, or import up to 30 photos from your gallery
+• Species, light, pot size, soil and watering interval are filled in for you to confirm
+• Watering reminders adjust to the season and the room you choose
+• Light notes that help: bright, indirect and low-light spots
+• "Growth timeline": pick one plant and see every photo and note in order
+• Your plant journal and photos are stored privately and never sold or used for ads
+Start on the free plan: 10 plants, 3 reminders a day and 20 journal photos a month.

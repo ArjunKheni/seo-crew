@@ -1,0 +1,55 @@
+{
+ "topic": "Plant care reminders",
+ "intent": "Working assumption: a reader wants to understand how plant care reminders work and how to start using them. Not validated against real result pages.",
+ "intentValidated": false,
+ "urlMap": [
+  {
+   "path": "/",
+   "decision": "keep",
+   "reason": "The homepage already targets plant care app and should stay the primary page for that head term."
+  },
+  {
+   "path": "/blog/how-plant-care-reminders-work/",
+   "decision": "create",
+   "reason": "A how-it-works walkthrough serves an explanatory intent the homepage does not."
+  }
+ ],
+ "proposedPath": "/blog/how-plant-care-reminders-work/",
+ "overlapRisks": [
+  "The new guide could compete with the watering guide; keep this one about reminders and link to that guide."
+ ],
+ "readerQuestions": [
+  "How does a plant care reminder decide when to prompt me?",
+  "What do I need to record?",
+  "Is there a free plan?"
+ ],
+ "requiredTerms": [
+  "reminder",
+  "season"
+ ],
+ "claimIds": [
+  "c-photos",
+  "c-species",
+  "c-reminders",
+  "c-light",
+  "c-free"
+ ],
+ "openQuestions": [
+  "Validate search intent with dated result-page observations.",
+  "Supply a real product screenshot with permission; the fixture uses a placeholder."
+ ],
+ "sources": [
+  {
+   "sourceId": "src-product-page",
+   "retrievedAt": "{{NOW}}",
+   "excerpt": "Watering reminders adjust to the season and the room you choose",
+   "claim": "Reminders follow the season and the room"
+  },
+  {
+   "sourceId": "fixture-search-console",
+   "retrievedAt": "{{NOW}}",
+   "excerpt": "synthetic query row: plant care app, page /",
+   "claim": "Synthetic demand signal used to exercise the workflow; not real traffic"
+  }
+ ]
+}
