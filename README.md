@@ -23,7 +23,7 @@ npm run dashboard -- --demo
 
 Open the address it prints. You will watch the agents work on a fictional plant-care site, read the draft that passed review, and press **Publish** yourself.
 
-<p align="center"><img src="assets/dashboard.png" alt="The local dashboard during the demo: the Design agent is running" width="820"><br><sub>The built-in demo. Fictional product, scripted agents.</sub></p>
+<p align="center"><img src="assets/demo.gif" alt="Animation of the demo dashboard: agents take turns, a draft passes review, it is published with one click" width="820"><br><sub>The built-in demo, recorded: fictional product, scripted agents, simulated approval.</sub></p>
 
 Check your own live site, read-only, still with no key:
 
